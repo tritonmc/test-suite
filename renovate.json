@@ -4,9 +4,16 @@
     "config:recommended",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests",
-    ":configMigration"
+    ":configMigration",
+    ":automergeMinor",
   ],
   "ignorePresets": [
-    ":semanticPrefixFixDepsChoreOthers"
-  ]
+    ":semanticPrefixFixDepsChoreOthers",
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["dev.folia:folia-api"],
+      "schedule": ["* * 10 * *"],
+    },
+  ],
 }
